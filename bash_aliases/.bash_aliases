@@ -175,3 +175,12 @@ vimt() {
     vi -c "set mouse=a | term"
 }
 alias now='date "+%Y_%m_%d_%M_%S"'
+
+#tmux script
+tmux() {
+    if [ -f "$HOME/git/Linux/tmux/start_tmux.sh" ]; then
+       $HOME/git/Linux/tmux/start_tmux.sh
+    else
+       /usr/bin/tmux
+    fi
+}
