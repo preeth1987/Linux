@@ -178,9 +178,14 @@ alias now='date "+%Y_%m_%d_%M_%S"'
 
 #tmux script
 tmux() {
-    if [ -f "$HOME/git/Linux/tmux/start_tmux.sh" ]; then
-       $HOME/git/Linux/tmux/start_tmux.sh
+    if [[ ${#} -gt 0 ]]; then
+        /usr/bin/tmux $@
     else
-       /usr/bin/tmux
+        if [ -f "$HOME/git/Linux/tmux/start_tmux.sh" ]; then
+           $HOME/git/Linux/tmux/start_tmux.sh
+        else
+           /usr/bin/tmux
+        fi
     fi
 }
+
