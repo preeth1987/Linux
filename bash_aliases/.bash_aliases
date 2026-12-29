@@ -8,7 +8,7 @@ alias cdb='. ~/bin/cdb'
 export SCRIPT_DIR=$HOME/git/Linux/scripts
 export PATH=$PATH:$SCRIPT_DIR
 #alias findsize="tot=0;find . -type f | xargs ls -s | sort -rn | awk '{size=\$1/1024;tot=tot+\$1;printf \"%dMB -> %s\n\",size,\$2 } END { printf \"Total: %dKB\n\", tot }'"
-alias findsize="du -h --max-depth=1"
+alias findsize="du -h --max-depth=1 --block-size=MiB | sort -n"
 alias latest="find . -maxdepth 1 -printf '%TY-%Tm-%Td %TT ' -exec du -sh {} \; | sort -r" 
 alias clean_30="find . -type f -mtime +30 -exec rm -f {} \; && find . -type d -mtime +30 -exec rm -Rf {} \;"
 alias tip="cat ~/tip | grep -i $1"

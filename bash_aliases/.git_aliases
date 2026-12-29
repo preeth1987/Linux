@@ -269,3 +269,18 @@ gdiff_recursive() {
     find $1 -name '*.git.patch' -exec mv -t . {} \;
 }
 
+gdiff_branches() {
+    if [ -z "$2" ]
+    then
+        echo "Usage: gdiff_branches <base_branch> <branch1> [branch2 ...]"
+        return
+    fi
+    local base=$1
+    shift
+    for b in "$@"
+    do
+        git --no-pager diff "$base"..."$b" > "$b".patch
+    done
+}
+
+

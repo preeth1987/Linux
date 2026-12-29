@@ -11,7 +11,7 @@ if [ -n "$SESSIONS" ]; then
     
     PS3="Select a session number (or choose New Session): "
     
-    select OPTION in $SESSIONS "Create New Session" "Exit"; do
+    select OPTION in "Create New Session" $SESSIONS "Exit"; do
         case $OPTION in
             "Exit")
                 echo "Exiting script."
